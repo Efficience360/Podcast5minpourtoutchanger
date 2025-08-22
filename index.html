@@ -8,15 +8,15 @@
   <style>
     :root{
       --bg-transparent: transparent;
-      --card-bg: rgba(18,18,18,0.92);     /* Spotify dark */
-      --border-color: #282828;
+      --card-bg: #2A1742;                 /* Violet personnalisé */
+      --border-color: #3a2555;
       --title-color: #FFFFFF;
       --subtitle-color: #B3B3B3;
       --text-color: #E6E6E6;
-      --accent: #1DB954;                  /* Spotify green */
+      --accent: #1DB954;                  /* Vert Spotify (bouton) */
     }
     body {
-      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
       background: var(--bg-transparent);
       padding: 16px;
     }
@@ -32,23 +32,18 @@
       grid-template-columns: 1fr;
       gap: 16px;
     }
-    @media (min-width: 720px) {
-      ul { grid-template-columns: 1fr; }
-    }
     li {
-      margin: 0;
       padding: 16px;
       border: 1px solid var(--border-color);
       border-radius: 18px;
       background: var(--card-bg);
       box-shadow: 0 6px 14px rgba(0,0,0,0.25);
       transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
-      backdrop-filter: blur(4px);
     }
     li:hover {
       transform: translateY(-2px);
       box-shadow: 0 10px 20px rgba(0,0,0,0.35);
-      border-color: #3a3a3a;
+      border-color: #4a2f6e;
     }
     .episode {
       display: grid;
@@ -68,7 +63,6 @@
       color: var(--title-color);
       font-weight: 700;
       font-size: 1.05rem;
-      line-height: 1.25;
       margin: 0 0 6px 0;
     }
     .meta {
@@ -86,9 +80,7 @@
     audio {
       width: 100%;
       margin-top: 6px;
-      outline: none;
       border-radius: 12px;
-      /* On ne peut pas re-skin complètement le player natif; on reste sobre */
     }
     .btn-more {
       display: inline-flex;
@@ -125,7 +117,6 @@
 
     const cleanHTML = (html) => {
       if (!html) return "";
-      // Retire les balises HTML et raccourcit proprement
       const text = html.replace(/<[^>]*>/g, '').replace(/&nbsp;/g, ' ').trim();
       return text;
     };
@@ -175,13 +166,10 @@
         const response = await fetch("https://api.rss2json.com/v1/api.json?rss_url=" + encodeURIComponent(rssUrl));
         const data = await response.json();
 
-        // Tri du plus récent au plus ancien (au cas où l'API renverrait un ordre différent)
         items = (data.items || []).sort((a,b) => new Date(b.pubDate) - new Date(a.pubDate));
 
-        // Premier rendu
         renderBatch(data.feed?.image);
 
-        // Bouton "Voir plus"
         document.getElementById('btn-more').addEventListener('click', () => renderBatch(data.feed?.image));
 
       } catch (err) {
